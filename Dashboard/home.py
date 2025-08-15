@@ -3,7 +3,9 @@ import pandas as pd
 
 from streamlit_option_menu import option_menu
 
+
 st.set_page_config(page_title="Navbar Example", layout="wide")
+
 
 # --- NAVIGATION MENU ---
 selected = option_menu(
@@ -45,62 +47,84 @@ elif selected == "Contact":
     st.write("Get in touch with us!")
 
 
-# # Home Content
-# st.title("🏠 Home Page")
-# st.write("Welcome to the Home page!")
 
 
 
+
+st.set_page_config(page_title="Profile + Portfolio", layout="wide")
+
+# --- Profile Section ---
+
+from PIL import Image
 
 import streamlit as st
+from PIL import Image
 
-# Navbar CSS
-# st.markdown("""
-#     <style>
-#     .navbar {
-#         background-color: #333;
-#         overflow: hidden;
-#         padding: 10px;
-#         display: flex;
-#         gap: 20px;
-#     }
-#     .navbar a {
-#         color: white;
-#         text-decoration: none;
-#         padding: 8px 16px;
-#         background-color: #4CAF50;
-#         border-radius: 5px;
-#         transition: 0.3s;
-#     }
-#     .navbar a:hover {
-#         background-color: #45a049;
-#     }
-#     </style>
-# """, unsafe_allow_html=True)
+st.set_page_config(page_title="Profile Card", layout="wide")
 
-# Navbar HTML
+# ---- Profile Layout ----
+col1, col2 = st.columns([1, 2])
+
+with col1:
+    st.markdown("### 📸 Profile Image")
+    profile_img = st.file_uploader(
+        "Upload or Drag & Drop Profile Image",
+        type=["jpg", "jpeg", "png"],
+        label_visibility="collapsed"
+    )
+
+    if profile_img:
+        img = Image.open(profile_img)
+        st.image(img, use_container_width=True)
+    else:
+        st.image(
+            "https://placehold.co/300x300?text=Drag+%26+Drop+Image",
+            use_container_width=True
+        )
+
+with col2:
+    st.markdown("### 📝 Profile Details")
+    name = st.text_input("Full Name", "Anurag Kumar")
+    post = st.text_input("Post / Designation", "Data Analyst")
+    email = st.text_input("Email", "anurag@example.com")
+    phone = st.text_input("Phone", "+91 9876543210")
+
+    st.markdown(
+        f"""
+        <div style='background-color:#008080;padding:15px;border-radius:10px;'>
+            <h3 style='margin-bottom:5px;'>{name}</h3>
+            <p style='margin:0;'><strong>{post}</strong></p>
+            <p style='margin:0;'>📧 {email}</p>
+            <p style='margin:0;'>📱 {phone}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+st.markdown("---")
+
+# --- Portfolio Section ---
+st.header("Nifty Portfolio")
+
+# Example portfolio data
+data = {
+    "Symbol": ["RELIANCE", "HDFCBANK", "INFY", "TCS"],
+    "Shares": [10, 15, 12, 8],
+    "AvgPrice": [2500, 1500, 1400, 3300],
+    "LTP": [2950, 1660, 1580, 3750]
+}
+df = pd.DataFrame(data)
+
+# Calculate metrics
+df["Invested"] = df["Shares"] * df["AvgPrice"]
+df["CurrentValue"] = df["Shares"] * df["LTP"]
+df["PnL"] = df["CurrentValue"] - df["Invested"]
+
+st.dataframe(df, use_container_width=True)
+
 
 st.link_button("Go to Dashboard", url="/dashboard")
 st.markdown('</div>', unsafe_allow_html=True)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # st.markdown('<h3 style="color: white; background-color:#007; text-align:center;border: 5px solid white;border-radius:15px;opacity:0.7">nifty Dashboard</h3>',unsafe_allow_html=True)
 # st.title('Nifty Dashboard')
@@ -178,7 +202,7 @@ st.markdown("""
         transition: all 0.3s ease-in-out;
         cursor: pointer;
         border-radius: 8px;
-        background-color: #add8e6; /* Light blue permanent color */
+        background:linear-gradient(135deg, #56ab2f, #a8e063);/* Light blue permanent color */
         color: black;
         text-align: center;
         font-weight: bold;
@@ -188,7 +212,7 @@ st.markdown("""
         box-shadow: 0px 6px 15px rgba(0,0,0,0.25);
     }
     .hover-box:hover {
-        background-color:  #ff9800; /* Slightly darker blue on hover */
+        background:linear-gradient(135deg, #43cea2, #185a9d); /* Slightly darker blue on hover */
         transform: scale(1.05);
         /* Bigger shadow on hover */
         box-shadow: 0px 10px 20px rgba(0,0,0,0.35);
@@ -210,8 +234,8 @@ row1_col4.markdown(styled_box("Pandas"), unsafe_allow_html=True)
 # Row 2
 row2_col1, row2_col2, row2_col3, row2_col4 = st.columns(4)
 row2_col1.markdown(styled_box("Matplotlib"), unsafe_allow_html=True)
-row2_col2.markdown(styled_box("Html"), unsafe_allow_html=True)
-row2_col3.markdown(styled_box("Css"), unsafe_allow_html=True)
+row2_col2.markdown(styled_box("Html/Css"), unsafe_allow_html=True)
+row2_col3.markdown(styled_box("Java Script"), unsafe_allow_html=True)
 row2_col4.markdown(styled_box("Graph"), unsafe_allow_html=True)
 
 # Row 3
@@ -246,7 +270,7 @@ from pathlib import Path
 # st.markdown('<div class="custom-title">➿Dashboard User</div>', unsafe_allow_html=True)
 
 
-st.markdown('<h1 style="color:#667eea; margin-left:300px">➿dashboard</h1>',unsafe_allow_html=True)
+st.markdown('<h1 style="color:#667eea; margin-left:250px">➿Dashboard User</h1>',unsafe_allow_html=True)
 
 st.set_page_config(page_title="Manual Image Slider", layout="centered")
 
@@ -320,7 +344,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 with st.container():
-    st.markdown('<div class="footer-form"><h4>📩 Contact Us</h4></div>', unsafe_allow_html=True)
+    # st.markdown('<div class="footer-form"><h4>📩 Contact Us</h4></div>', unsafe_allow_html=True)
     with st.form("footer_contact_form", clear_on_submit=True):
         col1, col2, col3 = st.columns(3)
         with col1:
@@ -338,29 +362,14 @@ with st.container():
                 st.error("❌ Please fill all fields before submitting.")
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Your main content
 st.title("My Streamlit App")
 st.write("This is the main content area.")
 st.write("Scroll down to see the footer stick at the bottom.")
+
+
+
+
 
 # Inject footer CSS + HTML
 st.markdown("""
@@ -384,3 +393,62 @@ st.markdown("""
         © 2025 My Streamlit App | Built with ❤️ using Streamlit
     </div>
 """, unsafe_allow_html=True)
+
+# st.title(" Page with Social Media in footer")
+
+# ---------------------- Footer ----------------------
+st.markdown(
+    """
+    <style>
+    .footer {
+        background-color: #0E1117;
+        padding: 20px;
+        text-align: center;
+        color: white;
+        border-top: 1px solid #333;
+    }
+    .footer a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: white;
+        font-size: 24px;
+        
+    }
+    .footer{
+        margin-left:100px;
+    }
+
+    .footer a:hover {
+        color: #FFD700;
+    }
+    </style>
+
+    <div class="footer">
+        <a href="https://www.facebook.com" target="_blank">
+            <i class="fa fa-facebook"></i>
+        </a>
+        <a href="https://wa.me/1234567890" target="_blank">
+            <i class="fa fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank">
+            <i class="fa fa-instagram"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank">
+            <i class="fa fa-twitter"></i>
+        </a>
+        <a href="https://www.nseindia.com/market-data/live-equity-market?symbol=NIFTY" target="_blank">
+            📈 Nifty Live
+        </a>
+        <a href="https://www.niftytrader.in/contact-us" target="_blank">
+            📩 Contact Us 
+        </a>
+        <br><br>
+        # <small>© 2025 My Streamlit App | Built with ❤️ using Streamlit</small>
+     
+    </div>
+
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    """,
+    unsafe_allow_html=True
+)
