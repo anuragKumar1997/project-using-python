@@ -123,8 +123,7 @@ df["PnL"] = df["CurrentValue"] - df["Invested"]
 st.dataframe(df, use_container_width=True)
 
 
-st.link_button("Go to Dashboard", url="/dashboard")
-st.markdown('</div>', unsafe_allow_html=True)
+
 
 # st.markdown('<h3 style="color: white; background-color:#007; text-align:center;border: 5px solid white;border-radius:15px;opacity:0.7">nifty Dashboard</h3>',unsafe_allow_html=True)
 # st.title('Nifty Dashboard')
@@ -366,6 +365,12 @@ with st.container():
 st.title("My Streamlit App")
 st.write("This is the main content area.")
 st.write("Scroll down to see the footer stick at the bottom.")
+
+
+# go to dashboard button
+
+st.link_button("Go to Dashboard", url="/dashboard")
+st.markdown('</div>', unsafe_allow_html=True)
 
 
 
